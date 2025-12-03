@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AleDigitale | Creative Technologist</title>
+    
+    <!-- Tailwind CSS (Configuración Avanzada) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-cream': '#F5F5F0',
+                        'brand-black': '#121212',
+                        'brand-gray': '#888888',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['DM Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'reveal': 'reveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: 0, transform: 'translateY(40px)' },
+                            '100%': { opacity: 1, transform: 'translateY(0)' },
+                        },
+                        reveal: {
+                            '0%': { clipPath: 'inset(0 100% 0 0)' },
+                            '100%': { clipPath: 'inset(0 0 0 0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Iconos y Fuentes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* Estilos base para scrollbar y selección */
+        ::selection { background-color: #121212; color: #F5F5F0; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F5F5F0; }
+        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+        
+        body { background-color: #F5F5F0; color: #121212; }
+        
+        /* Utilidades de imagen */
+        .image-reveal-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Botón estilo píldora magnética */
+        .btn-magnetic {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-magnetic:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION (Minimalista Absoluto) -->
+    <nav class="fixed w-full z-50 px-8 py-6 flex justify-between items-center mix-blend-difference text-brand-black bg-brand-cream/80 backdrop-blur-md">
+        <div class="flex items-center gap-3">
+            <div class="w-3 h-3 bg-brand-black rounded-full animate-pulse"></div>
+            <span class="font-sans font-medium tracking-widest text-xs uppercase">AleDigitale <span class="opacity-50">/ Portfolio</span></span>
+        </div>
+        
+        <a href="#contact" class="hidden md:flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-widest hover:opacity-50 transition">
+            Disponible para Proyectos <i class="fas fa-arrow-right -rotate-45"></i>
+        </a>
+    </nav>
+
+    <!-- HERO SECTION (Diseño Editorial Asimétrico) -->
+    <header class="min-h-screen pt-32 px-6 md:px-12 lg:px-24 flex flex-col justify-center relative overflow-hidden">
+        
+        <!-- Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+            
+            <!-- Columna Izquierda: Introducción & Título -->
+            <div class="lg:col-span-7 z-10">
+                <p class="font-serif italic text-2xl text-brand-gray mb-4 opacity-0 animate-fade-in-up" style="animation-delay: 0.1s;">
+                    Hola, soy Ale.
+                </p>
+                <h1 class="font-serif text-6xl md:text-8xl lg:text-9xl leading-[0.9] mb-8 opacity-0 animate-fade-in-up" style="animation-delay: 0.2s;">
+                    MARKETING <br>
+                    <span class="ml-12 md:ml-24 italic font-light">& DATA</span> <br>
+                    ALCHEMIST
+                </h1>
+                
+                <div class="max-w-md ml-2 md:ml-4 opacity-0 animate-fade-in-up" style="animation-delay: 0.4s;">
+                    <p class="font-sans text-brand-gray leading-relaxed mb-8 text-sm md:text-base border-l-2 border-brand-black pl-6">
+                        Transformo ideas en sistemas rentables. Un perfil híbrido que une la creatividad del marketing, la precisión de la analítica financiera y la potencia de la Inteligencia Artificial.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="btn-magnetic bg-brand-black text-brand-cream px-8 py-4 rounded-full font-sans text-xs uppercase tracking-widest font-bold inline-flex items-center gap-2 group">
+                            Contactar <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </a>
+                        <a href="#work" class="btn-magnetic border border-brand-black/20 text-brand-black px-8 py-4 rounded-full font-sans text-xs uppercase tracking-widest font-bold hover:bg-white transition">
+                            Ver Casos
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Imagen & Datos -->
+            <div class="lg:col-span-5 relative h-full flex flex-col justify-end pb-12">
+                <!-- Imagen con Máscara de Revelado -->
+                <div class="image-reveal-container rounded-t-[150px] rounded-b-2xl mb-12 w-full max-w-sm mx-auto shadow-2xl opacity-0 animate-fade-in-up" style="animation-delay: 0.6s;">
+                     <img src="./img/alejandroo-removebg-preview.png" 
+                         alt="Perfil Profesional" 
+                         class="w-full h-auto object-cover grayscale hover:grayscale-0 transition duration-1000 transform hover:scale-105">
+                </div>
+
+                <!-- Stats Minimalistas -->
+                <div class="grid grid-cols-3 gap-4 text-center border-t border-brand-black/10 pt-8 opacity-0 animate-fade-in-up" style="animation-delay: 0.8s;">
+                    <div>
+                        <span class="block font-serif text-3xl">40%</span>
+                        <span class="text-[10px] uppercase tracking-widest text-brand-gray">Marketing</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-3xl">40%</span>
+                        <span class="text-[10px] uppercase tracking-widest text-brand-gray">AI & Ops</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-3xl">20%</span>
+                        <span class="text-[10px] uppercase tracking-widest text-brand-gray">Code</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Elemento decorativo de fondo -->
+        <div class="absolute top-0 right-0 -z-10 text-[20vw] leading-none text-white font-serif opacity-40 select-none pointer-events-none">
+            ALE
+        </div>
+    </header>
+
+    <!-- TRUSTED TOOLS (Marquee) -->
+    <section class="py-12 border-y border-brand-black/5 bg-white overflow-hidden">
+        <div class="flex gap-16 items-center opacity-40 grayscale animate-pulse">
+            <!-- Simulación de Marquee estático limpio -->
+            <div class="flex justify-around w-full max-w-7xl mx-auto px-6 font-serif italic text-xl md:text-2xl">
+                <span>Google Ads</span>
+                <span>•</span>
+                <span>Meta Business</span>
+                <span>•</span>
+                <span>OpenAI API</span>
+                <span>•</span>
+                <span>Python</span>
+                <span>•</span>
+                <span>HTML5</span>
+                <span>•</span>
+                <span>Shopify</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY / PROBLEM SOLVER -->
+    <section class="py-24 px-6 md:px-12 lg:px-24 bg-brand-cream">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+                <div>
+                    <span class="font-sans text-xs font-bold uppercase tracking-widest text-brand-gray mb-4 block">La Propuesta de Valor</span>
+                    <h2 class="font-serif text-4xl md:text-6xl leading-tight mb-8">
+                        Rompiendo barreras de idioma con <span class="italic text-brand-gray">Inteligencia Artificial.</span>
+                    </h2>
+                </div>
+                <div class="space-y-6 pt-2 font-sans text-brand-black/80 leading-relaxed text-lg">
+                    <p>
+                        Para posiciones internacionales, el idioma suele ser el límite. <strong>No para mí.</strong>
+                    </p>
+                    <p>
+                        He desarrollado un flujo de trabajo propio utilizando LLMs (Modelos de Lenguaje) que me permite generar, traducir y adaptar contenido (Francés/Inglés) con precisión nativa instantánea.
+                    </p>
+                    <p class="font-serif italic text-2xl pl-6 border-l-4 border-brand-black">
+                        "No solo traigo experiencia en marketing; traigo la eficiencia operativa de la automatización."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SELECTED WORKS (Estilo Galería de Arte) -->
+    <section id="work" class="py-24 px-6 md:px-12 lg:px-24 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-16">
+                <h2 class="font-serif text-5xl">Casos de Estudio</h2>
+                <span class="font-sans text-xs font-bold uppercase tracking-widest text-brand-gray">2024 — 2025</span>
+            </div>
+
+            <div class="space-y-24">
+                
+                <!-- Project 01 -->
+                <article class="group grid grid-cols-1 md:grid-cols-12 gap-8 items-center cursor-pointer">
+                    <div class="md:col-span-7 order-2 md:order-1 overflow-hidden rounded-lg">
+                         <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
+                             class="w-full aspect-video object-cover transition duration-700 transform group-hover:scale-105 filter grayscale group-hover:grayscale-0" alt="Dashboard">
+                    </div>
+                    <div class="md:col-span-5 order-1 md:order-2 space-y-4">
+                        <span class="font-sans text-xs font-bold uppercase tracking-widest text-brand-gray">01 / Performance</span>
+                        <h3 class="font-serif text-4xl group-hover:underline decoration-1 underline-offset-8">ROAS Maximizer</h3>
+                        <p class="font-sans text-brand-gray text-sm leading-relaxed">
+                            Optimización de campañas B2C mediante segmentación avanzada en Meta Ads y análisis de cohortes en Google Analytics 4.
+                        </p>
+                        <ul class="flex gap-2 text-[10px] uppercase font-bold tracking-widest mt-4">
+                            <li class="px-3 py-1 border border-brand-black/20 rounded-full">Data</li>
+                            <li class="px-3 py-1 border border-brand-black/20 rounded-full">Strategy</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Project 02 -->
+                <article class="group grid grid-cols-1 md:grid-cols-12 gap-8 items-center cursor-pointer">
+                    <div class="md:col-span-5 space-y-4 text-right md:text-left">
+                        <span class="font-sans text-xs font-bold uppercase tracking-widest text-brand-gray">02 / Automation</span>
+                        <h3 class="font-serif text-4xl group-hover:underline decoration-1 underline-offset-8">The AI Polyglot</h3>
+                        <p class="font-sans text-brand-gray text-sm leading-relaxed">
+                            Sistema automatizado para generación de descripciones de producto masivas en múltiples idiomas manteniendo tono de marca.
+                        </p>
+                        <ul class="flex gap-2 text-[10px] uppercase font-bold tracking-widest mt-4 justify-end md:justify-start">
+                            <li class="px-3 py-1 border border-brand-black/20 rounded-full">Python</li>
+                            <li class="px-3 py-1 border border-brand-black/20 rounded-full">OpenAI</li>
+                        </ul>
+                    </div>
+                    <div class="md:col-span-7 overflow-hidden rounded-lg">
+                         <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
+                             class="w-full aspect-video object-cover transition duration-700 transform group-hover:scale-105 filter grayscale group-hover:grayscale-0" alt="AI">
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM (Minimalista) -->
+    <section id="contact" class="py-32 px-6 md:px-12 lg:px-24 bg-brand-black text-brand-cream">
+        <div class="max-w-3xl mx-auto text-center">
+            <p class="font-sans text-xs font-bold uppercase tracking-widest text-white/50 mb-6">Próximo paso</p>
+            <h2 class="font-serif text-5xl md:text-7xl mb-12">Hablemos de crecimiento.</h2>
+            
+            <form id="contactForm" class="text-left space-y-8 max-w-xl mx-auto">
+                <div class="group relative">
+                    <input type="text" id="name" required class="block w-full bg-transparent border-b border-white/20 py-4 text-xl focus:outline-none focus:border-white transition-colors text-white placeholder-transparent peer">
+                    <label for="name" class="absolute left-0 top-4 text-white/50 text-xl transition-all peer-placeholder-shown:text-xl peer-placeholder-shown:top-4 peer-focus:-top-6 peer-focus:text-xs peer-focus:text-white/80 peer-valid:-top-6 peer-valid:text-xs peer-valid:text-white/80 pointer-events-none">Tu Nombre</label>
+                </div>
+
+                <div class="group relative">
+                    <input type="email" id="email" required class="block w-full bg-transparent border-b border-white/20 py-4 text-xl focus:outline-none focus:border-white transition-colors text-white placeholder-transparent peer">
+                    <label for="email" class="absolute left-0 top-4 text-white/50 text-xl transition-all peer-placeholder-shown:text-xl peer-placeholder-shown:top-4 peer-focus:-top-6 peer-focus:text-xs peer-focus:text-white/80 peer-valid:-top-6 peer-valid:text-xs peer-valid:text-white/80 pointer-events-none">Tu Email</label>
+                </div>
+
+                <div class="pt-8 text-center">
+                    <button type="submit" id="submitBtn" class="bg-white text-brand-black px-12 py-5 rounded-full font-sans text-sm uppercase tracking-widest font-bold hover:scale-105 transition transform duration-300">
+                        Enviar Mensaje
+                    </button>
+                    <p id="successMsg" class="hidden mt-6 text-green-400 font-sans text-sm tracking-widest animate-pulse">Mensaje enviado correctamente.</p>
+                </div>
+            </form>
+
+            <div class="mt-24 pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-white/30 text-xs font-sans uppercase tracking-widest">
+                <p>&copy; 2025 AleDigitale Tech.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition">LinkedIn</a>
+                    <a href="#" class="hover:text-white transition">Instagram</a>
+                    <a href="#" class="hover:text-white transition">Web</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Animación simple de formulario
+        const form = document.getElementById('contactForm');
+        const btn = document.getElementById('submitBtn');
+        const msg = document.getElementById('successMsg');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const originalText = btn.innerText;
+            btn.innerText = "Enviando...";
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            
+            setTimeout(() => {
+                form.reset();
+                btn.innerText = "Enviado";
+                msg.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    msg.classList.add('hidden');
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
